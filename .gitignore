@@ -2,7 +2,7 @@ src/__pycache__/
 src/venv
 src/*.pyc
 src/*.cpython-313.pyc
-py_modules/__pycache__/nsm_telnet.cpython-313.pyc
+.vscode
 
 
 _archive/py_modules/__pycache__/
