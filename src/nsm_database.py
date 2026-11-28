@@ -85,7 +85,7 @@ class FileSaving():
 
             if not Variables.file_name: Variables.file_name = f"{datetime.now().strftime("%m-%d-%Y_%H-%M-%S")}.json"
 
-            file_name = f"{path}/{Variables.file_name}"
+            file_name = f"{path}/{Variables.file_name}.json"
 
             with open(file_name, "w") as file:
 

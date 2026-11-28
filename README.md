@@ -220,6 +220,23 @@ framework/
 
 ---
 
+## Research
+
+This framework has been used in active vulnerability research and CVE hunting across IoT devices:
+
+| Target | CVEs | Modules Used | Link |
+|--------|------|-------------|------|
+| Flashforge Adventurer 5M Pro | 12 submitted | ARP, mDNS/SSDP, Telnet | [flashforge-5m-pro-vulnerabilities](https://github.com/NSM-Barii/flashforge-5m-pro-vulnerabilities) |
+| AuntyFey BLE Smart Padlock | CVE-2025-15474 | BLE | [CVE-2025-15474](https://github.com/NSM-Barii/CVE-2025-15474) |
+| Roku TV | 3 active research repos | WiFi, ARP | [roku_tv_dial_bypass](https://github.com/NSM-Barii/roku_tv_dial_bypass), [roku_tv_ecp_bypass](https://github.com/NSM-Barii/roku_tv_ecp_bypass), [roku_tv_youtube_leaking_sensitive_tokens](https://github.com/NSM-Barii/roku_tv_youtube_leaking_sensitive_tokens) |
+| Samsung TV | Active research | WiFi, ARP | [samsung_tv_auth_bypass](https://github.com/NSM-Barii/samsung_tv_auth_bypass) |
+| BLE Smart Plug | Active research | BLE | [ble-smartplug-improper-access-control](https://github.com/NSM-Barii/ble-smartplug-improper-access-control) |
+| IP Camera | Active research | Telnet | [ip-camera-exposed-telnet](https://github.com/NSM-Barii/ip-camera-exposed-telnet) |
+
+Full research portfolio: [Security Research](https://github.com/stars/NSM-Barii/lists/security-research)
+
+---
+
 ## Disclaimer
 
 This tool is for **authorized security research and penetration testing only**. Unauthorized access to devices or networks is illegal. The author is not responsible for misuse of this framework. All Z-Wave and RF research is conducted on personally owned equipment.
