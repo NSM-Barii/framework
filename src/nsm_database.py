@@ -8,6 +8,8 @@
 
 
 
+from unittest import skip
+
 from scapy.all import sniff, RadioTap, IP, ICMP, sr1, sendp, RandMAC, wrpcap, Ether, ARP, srp
 from scapy.layers.eap import EAPOL
 from scapy.layers.dot11 import Dot11, Dot11Beacon, Dot11Elt, Dot11Deauth, Dot11ProbeReq, Dot11ProbeResp
@@ -422,13 +424,18 @@ class DataBase():
             """This will use ringmast4r and wireshark vendor database"""
 
 
-            mac = mac.upper()
+            try:
 
-            vendor = DataBase.Bluetooth._get_vendor(mac=mac, verbose=verbose) or False; c = 1
+                mac = mac.upper()
 
-            if not vendor: vendor = DataBase.Bluetooth._get_vendor_new(mac=mac, verbose=verbose) or False; c = 2
+                vendor = DataBase.Bluetooth._get_vendor(mac=mac, verbose=verbose) or False; c = 1
 
-            return vendor
+                if not vendor: vendor = DataBase.Bluetooth._get_vendor_new(mac=mac, verbose=verbose) or False; c = 2
+
+                return vendor
+
+            except Exception as e: 
+                t = 1 
         
         
 
