@@ -58,7 +58,7 @@ class BLE_Sniffer():
 
 
     @classmethod
-    def _ble_callback(cls, mac, adv):
+    def _ble_callback(cls, mac_name, adv):
         """This will be a test method for being a callback"""
 
 
@@ -73,8 +73,9 @@ class BLE_Sniffer():
         
         try:
          
-            
-            name    = adv.local_name or False
+            #print(str(mac_name).partition(" "))
+            mac = str(mac_name).partition(" ")[0]
+            name    = str(mac_name).partition(" ")[2] or False                        #adv.local_name or False
             rssi    = adv.rssi
             uuid    = adv.service_uuids or False
             manuf   = DataBase._get_manufacturers(manufacturer_hex=adv.manufacturer_data, verbose=False) 
