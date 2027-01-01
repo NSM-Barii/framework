@@ -55,7 +55,7 @@ class BLE_Sniffer():
 
 
     @classmethod
-    async def _ble_printer(cls, scan: bool, timeout, vendor_lookup) -> None:
+    async def _ble_printer(cls, scan: bool=False, wardrive: bool=False, timeout=60*60, vendor_lookup=False) -> None:
         """Lets enumerate"""
 
 
@@ -66,11 +66,17 @@ class BLE_Sniffer():
         c5 = "bold blue"
         table = ""
 
+        if wardrive: timeout = 60*60
+        start_time = time.time()
+
 
         if scan:
             table = Table(title="BLE Sniffer", title_style="bold red", border_style="bold purple", style="bold purple", header_style="bold red")
             if vendor_lookup: table.add_column("#"); table.add_column("RSSI", style=c2); table.add_column("Mac", style=c3); table.add_column("Manufacturer"); table.add_column("vendor", style=c5); table.add_column("Local_name"); table.add_column("UUID", style=c3)
             else: table.add_column("#"); table.add_column("RSSI", style=c2); table.add_column("Mac", style=c3); table.add_column("Manufacturer", style=c5); table.add_column("Local_name"); table.add_column("UUID", style=c3)
+
+        elif wardrive:
+            panel = Panel(renderable="Developed by NSM Barii", style="bold red", border_style="bold purple", expand=False)
 
 
         try:
@@ -79,7 +85,7 @@ class BLE_Sniffer():
             time_start = time.time()
 
 
-            with Live(table, console=console, refresh_per_second=4):
+            with Live(table if scan else panel, console=console, refresh_per_second=4):
                 while time.time() - time_start < int(timeout):
                     
 
@@ -94,11 +100,11 @@ class BLE_Sniffer():
                     
                     for mac, (device, adv) in devices.items():
 
-                        name  = adv.local_name or False
-                        rssi  = adv.rssi
-                        uuid  = adv.service_uuids or False
-                        manuf = DataBase._get_manufacturers(manufacturer_hex=adv.manufacturer_data, verbose=False) 
-                        vendor = DataBase._get_vendor_main(mac=mac, verbose=False) if vendor_lookup else  False 
+                        name    = adv.local_name or False
+                        rssi    = adv.rssi
+                        uuid    = adv.service_uuids or False
+                        manuf   = DataBase._get_manufacturers(manufacturer_hex=adv.manufacturer_data, verbose=False) 
+                        vendor  = DataBase._get_vendor_main(mac=mac, verbose=False) if vendor_lookup else  False 
                         up_time = time.time()
                                         
 
@@ -120,20 +126,23 @@ class BLE_Sniffer():
                             cls.devices.append(mac); cls.num += 1
                             cls.war_drive[len(cls.devices)] = data
                             
+                            p1 = c3; p2 = "white"
+
                             if scan:
                                 if uuid: table.add_section()
                             
-                                p1 = c3; p2 = "white" 
                                 if vendor_lookup: table.add_row(f"{len(cls.devices)}", f"{rssi}", f"{mac}", f"{manuf}", f"{vendor}", f"{name}",  f"{uuid}")
                                 else:             table.add_row(f"{len(cls.devices)}", f"{rssi}", f"{mac}", f"{manuf}", f"{name}",   f"{uuid}")
 
                                 if uuid: table.add_section()
                             
 
+                            elif wardrive:
+                                if vendor_lookup:  console.print(f"[{c2}][+][/{c2}] [{p1}]Addr:[{p2}] {mac} - [{p1}]RSSI:[{p2}] {rssi} - [{p1}]Local_name:[{p2}] {name} - [{p1}]Manufacturer:[{p2}] {manuf} - [{p1}]UUID:[{p2}] {uuid}") 
+                                else: console.print(f"[{c2}][{len(cls.devices)}][/{c2}] [{p1}]Addr:[{p2}] {mac} - [{p1}]RSSI:[{p2}] {rssi} - [{p1}]Local_name:[{p2}] {name} - [{p1}]Manufacturer:[{p2}] {manuf} - [{p1}]UUID:[{p2}] {uuid}")
 
-                            #if vendor_lookup:  console.print(f"[{c2}][+][/{c2}] [{p1}]Addr:[{p2}] {mac} - [{p1}]RSSI:[{p2}] {rssi} - [{p1}]Local_name:[{p2}] {name} - [{p1}]Manufacturer:[{p2}] {manuf} - [{p1}]UUID:[{p2}] {uuid}") 
-                            #else: console.print(f"[{c2wq   }][+][/{c2}] [{p1}]Addr:[{p2}] {mac} - [{p1}]RSSI:[{p2}] {rssi} - [{p1}]Local_name:[{p2}] {name} - [{p1}]Manufacturer:[{p2}] {manuf} - [{p1}]UUID:[{p2}] {uuid}")
-                        
+                                panel.renderable = f"Device Count: [{c2}]{cls.num}[/{c2}] - Uptime: [{c2}]{time.time() - start_time:.2f} seconds"
+
                         if scan and cls.num > 50:
                             cls.num = 0
                             console.print(table)
@@ -157,15 +166,17 @@ class BLE_Sniffer():
     def main(cls):
         """Run from here"""
 
-        if not Variables.ble_sniffer: return
+
+        if not Variables.ble_sniffer and not Variables.ble_wardrive: return
 
         cls.war_drive = {}
         cls.devices = []
         cls.live_map = {}
         cls.num = 0
 
-        scan          = Variables.scan
+        scan          = Variables.scan 
         timeout       = Variables.timeout
+        wardrive      = Variables.ble_wardrive
         vendor_lookup = Variables.vendor
 
 
@@ -173,7 +184,7 @@ class BLE_Sniffer():
             
             
             #if scan or vendor_lookup: from nsm_server import Web_Server; threading.Thread(target=Web_Server.start, args=(console, ), daemon=True).start(); time.sleep(1)
-            asyncio.run(BLE_Sniffer._ble_printer(scan=scan or vendor_lookup, timeout=timeout, vendor_lookup=vendor_lookup))
+            asyncio.run(BLE_Sniffer._ble_printer(scan=scan or vendor_lookup, wardrive=wardrive, timeout=timeout, vendor_lookup=vendor_lookup))
             #threading.Thread(target=asyncio.run(BLE_Sniffer._ble_printer), args=(timeout, vendor_lookup, war_drive, print), daemon=True).start()
         
         

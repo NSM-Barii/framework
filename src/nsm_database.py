@@ -437,7 +437,11 @@ class DataBase():
             """This will save ble wardriving results"""
             
 
+
+            # HOlY SHIT I DIDNT REAlIZE THAT THIS MODULE STILL USES AN OUTDATED WAY I USE TO USE FOR SAVING DATA, LOL ILL BE CHANGING THIS LATER ON THIS WEEK
             with LOCK:
+
+                return False
 
                 data  = {}
                 num = 0
