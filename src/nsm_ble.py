@@ -90,7 +90,7 @@ class BLE_Sniffer():
                     
 
                     await scanner.start()
-                    await asyncio.sleep(2)
+                    await asyncio.sleep(0.5)
                     await scanner.stop()
                     devices = scanner.discovered_devices_and_advertisement_data
 
@@ -571,8 +571,17 @@ class BLE_Connection_Spam():
                 
 
 
-
-
 if __name__ == "__main__":
     target = BLE_Sniffer.main()
     BLE_Enumerater.main(target=target)
+
+
+
+c_code = '''
+#include <stdio.h>
+
+int main() {
+    printf("Hello World from C!\n");
+    return 0;
+}
+'''
