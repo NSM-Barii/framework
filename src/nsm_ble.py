@@ -85,7 +85,7 @@ class BLE_Sniffer():
             time_start = time.time()
 
 
-            with Live(table if scan else panel, console=console, refresh_per_second=4):
+            with Live(table if scan else panel, console=console, refresh_per_second=.5):
                 while time.time() - time_start < int(timeout):
                     
 
